@@ -4,13 +4,11 @@ Turn a selfie into a square profile picture with Node.js and JavaScript. Choose 
 
 This version replaces the 2023 fine-tuning app. It uses one reference photo. You no longer need a custom model or a key in the browser.
 
-[Use this template](https://github.com/leap-ai/leap-ai-avatars/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_readme)
-
-![Local demo of AI avatar and headshot generator with the Leap API](preview.png)
+[Use this template](https://github.com/leap-ai/leap-ai-avatars/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_readme)
 
 ## Try the local demo
 
-Use Node.js 22.13 or newer. The app has no package dependencies. The demo makes no calls to Leap.
+Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
 
 ```sh
 git clone https://github.com/leap-ai/leap-ai-avatars.git
@@ -20,6 +18,37 @@ npm start
 ```
 
 Open [http://127.0.0.1:4314](http://127.0.0.1:4314). Pick a style. Select **Check price**, then **Run demo**. The offline demo always shows the same local illustration. It never reads a photo.
+
+![Avatar style selector and a sample portrait illustration](preview.png)
+
+## Switch from a clay avatar to a headshot
+
+Use a single file ID for an avatar. For a professional portrait, switch the model to `leap/headshot@3`, set `style` to `corporate` and replace `photo` with `"photos": ["file_FROM_UPLOAD"]`. The headshot model expects a list.
+
+This is the body for `POST /v1/quotes`. Replace `file_FROM_UPLOAD` with the ID from [POST /v1/files](https://www.tryleap.ai/docs/files?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs).
+
+```json
+{
+  "model": "leap/avatar@1",
+  "input": {
+    "photo": "file_FROM_UPLOAD",
+    "style": "clay",
+    "n": 1,
+    "aspect_ratio": "1:1"
+  }
+}
+```
+
+Check the current `style` options from your terminal with Node.js. This reads the public schema without a key. It sends no prompt or file and starts no run.
+
+```sh
+node --input-type=module <<'JS'
+const response = await fetch("https://api.tryleap.ai/v1/public/models/leap/avatar@1")
+if (!response.ok) throw Error("Model lookup failed " + response.status)
+const model = await response.json()
+console.log(model.id, model.status, model.input_schema.properties.style)
+JS
+```
 
 ## Connect to Leap
 
@@ -33,7 +62,7 @@ Use a clear, well-lit photo of yourself. Choose a JPEG, PNG or WebP file up to 4
 **Check price** sends the photo to your Leap workspace. **Generate** uses paid credit.
 The model uses the photo as a reference. Likeness varies. Inspect the face before you share the result.
 
-The server requests [source deletion](https://www.tryleap.ai/docs/files) after a failed quote, a discard, an unused quote expiry or a final job status.
+The server requests [source deletion](https://www.tryleap.ai/docs/files?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs) after a failed quote, a clear refusal on the first submission, a discard, an unused quote expiry or a final job status.
 A disconnect, server restart or API error can leave the upload in your workspace. Check your files in Leap.
 Deleting an upload does not delete the result. Leap retains results in your workspace.
 
@@ -43,14 +72,16 @@ Deleting an upload does not delete the result. Leap retains results in your work
 [local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
 1. The browser redraws the photo at up to 1536 pixels on its longest side. The JPEG omits the original filename and EXIF data.
-2. The server sends the image bytes to [POST /v1/files](https://www.tryleap.ai/docs/files). It accepts no file ID from the browser.
+2. The server sends the image bytes to [POST /v1/files](https://www.tryleap.ai/docs/files?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs). It accepts no file ID from the browser.
 3. An avatar uses [leap/avatar@1](https://api.tryleap.ai/v1/public/models/leap/avatar@1) in preview. The server passes the uploaded ID in `photo`. A headshot uses [leap/headshot@3](https://api.tryleap.ai/v1/public/models/leap/headshot@3) with the ID in `photos`, a one-item array.
 4. Both paths request one square output. The server sends the same inputs for the quote and the generation.
 
-A quote is free and lasts five minutes in this app. The server checks the price again before [POST /v1/generations](https://www.tryleap.ai/docs/generations). A changed price stops the run. A quote does not lock the price.
+A quote is free and lasts five minutes in this app. The server checks the price again before [POST /v1/generations](https://www.tryleap.ai/docs/generations?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs). A changed price stops the run. A quote does not lock the price.
 Retry a lost response with **Resume this run**. The server uses the same idempotency key.
 Keep the tab and server open. Closing either does not cancel a paid run. If you lose the page, check Leap before you retry.
 Output links expire after 24 hours. Save your result.
+
+If the first submission times out, check your runs in Leap. **Resume this run** sends the same request and key if the server still needs a run ID. If Leap never received the original request, this can start a paid run at the current price.
 
 ## Before you publish your own app
 
@@ -60,8 +91,8 @@ Add sign-in, per-user access checks, rate limits and a budget before you expose 
 Store each run and its idempotency key with its owner in a database.
 
 For a 401, check the key on the server. For a 403, check its scopes.
-For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing).
-For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors).
+For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs).
+For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs).
 
 The Leap mark identifies the API provider. Replace it with your own branding for your project.
 

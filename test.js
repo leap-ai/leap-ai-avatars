@@ -142,3 +142,82 @@ test("a headshot uses the new upload as its only reference", async () => {
   await app("/discard", { ...q, file: "other" });
   assert.equal(calls.at(-1).path, "files/" + file);
 });
+
+test("a definitive rejection releases only the uploaded source", async () => {
+  const id = "file_" + "p".repeat(24);
+  const deleted = [];
+  const action = createApp("example", async (url, opts) => {
+    if (opts.method === "DELETE") {
+      deleted.push(url);
+      return Response.json({ id, deleted: true });
+    }
+    if (url.endsWith("/files")) return Response.json({ id });
+    if (url.endsWith("/quotes")) return Response.json({ cost_usd: "0.10" });
+    return new Response("private", { status: 402 });
+  });
+  const q = await action("/quote", input);
+  await assert.rejects(action("/start", q), /credit/);
+  assert.deepEqual(deleted, ["https://api.tryleap.ai/v1/files/" + id]);
+  await assert.rejects(action("/start", q));
+});
+
+test("a lost response keeps the same key even if a later quote would cost more", async () => {
+  let prices = 0;
+  const keys = [];
+  const action = createApp("example", async (url, opts) => {
+    if (url.endsWith("/files"))
+      return Response.json({ id: "file_" + "p".repeat(24) });
+    if (url.endsWith("/quotes"))
+      return Response.json({ cost_usd: ++prices <= 2 ? "0.10" : "0.20" });
+    if (url.endsWith("/generations")) {
+      keys.push(opts.headers["Idempotency-Key"]);
+      if (keys.length === 1) throw Error("lost response");
+      return Response.json({ id: "gen_" + "a".repeat(24) });
+    }
+    return Response.json({ status: "running" });
+  });
+  const q = await action("/quote", input);
+  await assert.rejects(action("/start", q), /lost response/);
+  const result = await action("/start", q);
+  assert.equal(result.status, "running");
+  assert.deepEqual(keys, [q.token, q.token]);
+});
+
+test("a later refusal cannot rule out an earlier accepted upload", async () => {
+  let attempts = 0;
+  const deleted = [];
+  const action = createApp("example", async (url, opts) => {
+    if (opts.method === "DELETE") deleted.push(url);
+    if (url.endsWith("/files"))
+      return Response.json({ id: "file_" + "p".repeat(24) });
+    if (url.endsWith("/quotes")) return Response.json({ cost_usd: "0.10" });
+    if (++attempts === 1) throw Error("lost response");
+    return new Response(null, { status: 429 });
+  });
+  const q = await action("/quote", input);
+  await assert.rejects(action("/start", q), /lost response/);
+  await assert.rejects(
+    action("/start", q),
+    (error) => error.rejected === false,
+  );
+  await assert.rejects(action("/discard", q), /active run/);
+  assert.deepEqual(deleted, []);
+});
+
+test("a connection failure during price confirmation permits discard", async () => {
+  const id = "file_" + "p".repeat(24);
+  let quotes = 0;
+  const action = createApp("example", async (url, opts) => {
+    if (opts.method === "DELETE") return Response.json({ id, deleted: true });
+    if (url.endsWith("/files")) return Response.json({ id });
+    assert.ok(url.endsWith("/quotes"));
+    if (++quotes === 2) throw Error("connection lost");
+    return Response.json({ cost_usd: "0.10" });
+  });
+  const q = await action("/quote", input);
+  await assert.rejects(
+    action("/start", q),
+    (error) => error.beforeSubmission === true,
+  );
+  assert.equal((await action("/discard", q)).ok, true);
+});

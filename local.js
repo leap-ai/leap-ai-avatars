@@ -58,6 +58,8 @@ export function server(action) {
       res.writeHead(known ? 400 : 502);
       res.end(
         JSON.stringify({
+          rejected: known && error.rejected === true,
+          beforeSubmission: known && error.beforeSubmission === true,
           error: known
             ? error.message
             : "No response. Check your connection and try again.",
