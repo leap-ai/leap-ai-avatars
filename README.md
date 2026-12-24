@@ -1,25 +1,35 @@
-# AI avatar and headshot generator with the Leap API
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/leap-ai-avatars/main/artwork/mobile-dark.webp">
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/leap-ai/leap-ai-avatars/main/artwork/mobile.webp">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/leap-ai/leap-ai-avatars/main/artwork/desktop-dark.webp">
+  <img src="https://raw.githubusercontent.com/leap-ai/leap-ai-avatars/main/artwork/desktop.webp" width="100%" alt="One photo, new looks. Comic and 3D character portraits from the Leap avatar gallery.">
+</picture>
 
-Turn a selfie into a square profile picture with Node.js and JavaScript. Choose one of eight avatar styles or four headshot settings.
+# AI avatar and headshot generator
 
-This version replaces the 2023 fine-tuning app. It uses one reference photo. You no longer need a custom model or a key in the browser.
+Turn one selfie into a square portrait with eight avatar styles and four headshot settings. [Make your own](#connect-to-leap).
 
 [Use this template](https://github.com/leap-ai/leap-ai-avatars/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_readme)
 
-## Try the local demo
-
-Use Node.js 22.13 or newer. No API key or package install needed. The demo runs entirely on your computer.
+**Local demo** · Node.js 22.13 or newer · No key or package install
 
 ```sh
 git clone https://github.com/leap-ai/leap-ai-avatars.git
-cd leap-ai-avatars
-npm test
-npm start
+cd leap-ai-avatars && npm start
 ```
 
 Open [http://127.0.0.1:4314](http://127.0.0.1:4314). Pick a style. Select **Check price**, then **Run demo**. The offline demo always shows the same local illustration. It never reads a photo.
 
+The header shows examples from [Leap’s gallery](https://www.tryleap.ai/recipes/avatar?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_gallery). Live results vary. Choose **Comic book** or **3D character**. For a live run, preview your own photo and give permission before requesting a quote.
+
+<details>
+<summary>See the local demo and run its tests</summary>
+
 ![Avatar style selector and a sample portrait illustration](preview.png)
+
+Run `npm test` to check success and error cases offline.
+
+</details>
 
 ## Switch from a clay avatar to a headshot
 
@@ -68,6 +78,8 @@ Deleting an upload does not delete the result. Leap retains results in your work
 
 ## How it works
 
+This version replaces the 2023 fine-tuning app. It uses one reference photo. You no longer need a custom model or a key in the browser.
+
 [client.js](client.js) runs in the browser. [leap.js](leap.js) runs on the server and talks to Leap.
 [local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
@@ -94,6 +106,6 @@ For a 401, check the key on the server. For a 403, check its scopes.
 For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs).
 For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs).
 
-The Leap mark identifies the API provider. Replace it with your own branding for your project.
+The MIT license covers the code. Replace the Leap branding and artwork when you publish your own app.
 
 [More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE.md)
