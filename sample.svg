@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<title>Illustration of a person with wavy dark hair, round glasses and a violet jacket</title>
+<defs><linearGradient id="sky" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#ffdd89"/><stop offset="1" stop-color="#fc8462"/></linearGradient><linearGradient id="coat" x2=".5" y2="1"><stop stop-color="#8171ff"/><stop offset="1" stop-color="#4833cf"/></linearGradient></defs>
+<path fill="url(#sky)" d="M0 0h600v600H0z"/>
+<circle cx="299" cy="294" r="236" fill="#fff0bb"/>
+<g fill="#fff9eb"><path d="M77 134q3 35 29 39-26 6-29 39-5-31-29-39 24-4 29-39M497 61q2 23 20 26-18 6-20 26-3-20-20-26 17-3 20-26M525 339q3 34 30 40-27 5-30 40-4-35-30-40 26-6 30-40"/></g>
+<path fill="#24183d" d="M194 101C103 110 175 207 117 261c-42 39 5 60-16 95-54 92 6 147 81 132 66 61 242 24 284-12 74-64-7-103 21-175 19-48-33-71-20-130 18-89-62-134-117-110C308 9 206 36 194 101"/>
+<path fill="#cb6448" d="M228 344l6 85-97 65 151 98 187-104-109-71-5-95z"/>
+<path fill="#873a40" d="M229 355l4 65c54 47 106-3 131-51l-1-46z"/>
+<path fill="#ffac74" d="M181 237c-67-28-37 84 13 76 51 150 220 114 228-62l-7-91-156-51-84 90z"/>
+<path fill="#e57b56" d="M184 270q-22-28-23-3 17-14 25 24M328 233l-20 68 35 3z"/>
+<path fill="#24183d" d="M183 273c23-26 7-62 42-73 30-9 86-53 91-81 30 55 64 59 111 70-1-76-69-103-139-104-60-1-136 54-105 188"/>
+<g fill="none" stroke-linecap="round"><path stroke="#4a315d" stroke-width="10" d="M153 214c15-70 62-42 105-117M324 84q26 53 96 71M161 341q-28 42 1 77"/>
+<path stroke="#341931" stroke-width="9" d="M227 217q19-15 48-7M350 209q23-11 45 1"/>
+<path stroke="#251835" stroke-width="7" d="M196 247l-33-2M303 252q10-10 24 0"/><g stroke="#261939" stroke-width="7" fill="#fff4ca" fill-opacity=".18"><circle cx="250" cy="259" r="53"/><circle cx="374" cy="252" r="48"/></g>
+<path stroke="#fff9e0" stroke-width="5" d="M209 249q3-13 16-22M339 240q3-10 13-17"/></g>
+<g fill="#241634"><ellipse cx="259" cy="257" rx="9" ry="15"/><ellipse cx="375" cy="251" rx="9" ry="15"/></g>
+<g fill="#ff7858" opacity=".65"><ellipse cx="245" cy="293" rx="25" ry="9"/><ellipse cx="380" cy="287" rx="20" ry="8"/></g>
+<path fill="#752637" d="M278 329q39 11 76-6-32 66-76 6"/><path fill="#fffae5" d="M280 329q39 11 72-5-28 31-72 5"/>
+<path fill="none" stroke="#ffe066" stroke-width="9" d="M169 300a21 26 0 1 0 20 3"/>
+<path fill="#fff6df" d="M207 433q85 87 177-9l65 176H146z"/>
+<path fill="url(#coat)" d="M67 600q-1-118 122-151l15-39 38 14 60 176zM302 600l67-173 34-26 13 45q122 26 144 154z"/>
+<path fill="#39288b" d="M189 449l19 85 22-17 72 83-69-45-44-3zM416 446l-9 91-30-16-75 79 79-48 44 5z"/>
+<path fill="#998aff" d="M204 410l38 14 60 176-75-110-19 15zM403 401l-34 26-67 173 84-114 21 15z"/>
+</svg>

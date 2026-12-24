@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Avatar studio · Leap examples</title>
+    <link rel="stylesheet" href="/style.css" />
+    <script type="module" src="/client.js"></script>
+  </head>
+  <body>
+    <header>
+      <strong
+        ><img class="mark" alt="" src="/leap.png" /> Leap
+        <span>/</span> Examples</strong
+      >
+      <a
+        href="https://www.tryleap.ai/docs/files"
+        target="_blank"
+        rel="noreferrer"
+        >Upload docs ↗</a
+      >
+    </header>
+    <main>
+      <div class="intro">
+        <div class="meta">Selfie to avatar / Leap API</div>
+        <h1>Avatar studio</h1>
+        <p>
+          Turn one clear selfie into a profile picture or a studio headshot.
+        </p>
+      </div>
+      <div class="grid">
+        <form>
+          <fieldset disabled>
+            <div class="row">
+              <b>One square image</b><small id="mode">Connecting</small>
+            </div>
+            <div id="upload" hidden>
+              <label for="photo"
+                >Your selfie · JPEG, PNG or WebP up to 4 MB</label
+              ><input
+                type="file"
+                id="photo"
+                accept="image/jpeg,image/png,image/webp"
+              /><label class="check"
+                ><input id="consent" type="checkbox" />This is my photo. I agree
+                to send it to Leap for this run.</label
+              >
+            </div>
+            <div id="example" class="example">
+              <img src="/sample.svg" alt="" />
+              <div>
+                <b>Sample portrait</b>
+                <p>Use the demo without a photo.</p>
+              </div>
+            </div>
+            <label for="style">Style</label
+            ><select id="style">
+              <optgroup label="Avatar · Preview">
+                <option value="vector">Flat vector</option>
+                <option value="3d">3D character</option>
+                <option value="anime">Anime</option>
+                <option value="comic">Comic book</option>
+                <option value="pixel">Pixel art</option>
+                <option value="clay">Clay figure</option>
+                <option value="fantasy">Fantasy hero</option>
+                <option value="neon">Neon city</option>
+              </optgroup>
+              <optgroup label="Headshot">
+                <option value="corporate">Grey studio</option>
+                <option value="outdoor">Outdoor shade</option>
+                <option value="city">City at sunset</option>
+                <option value="bright">Bright white</option>
+              </optgroup>
+            </select>
+            <p id="model">leap/avatar@1</p>
+            <button id="go">Check price</button>
+          </fieldset>
+          <p id="notice"></p>
+          <div role="status" id="status"></div>
+          <button type="button" id="reset" hidden>Reset</button>
+        </form>
+        <section aria-label="Result">
+          <img id="media" src="/sample.svg" alt="Local sample" />
+          <div class="caption row">
+            <span id="caption">Sample illustration · Vector</span
+            ><a id="open" href="/sample.svg" rel="noreferrer" target="_blank"
+              >Open image ↗</a
+            >
+          </div>
+        </section>
+      </div>
+    </main>
+    <footer>
+      <a
+        href="https://app.tryleap.ai/go/api?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=leap_examples&amp;utm_content=leap-ai-avatars_app"
+        target="_blank"
+        rel="noreferrer"
+        >Get an API key ↗</a
+      ><span>Node.js / JavaScript</span>
+    </footer>
+  </body>
+</html>

@@ -1,41 +1,68 @@
-# Leap AI Avatars ⚡️
+# AI avatar and headshot generator with the Leap API
 
-Welcome! Bookmark this repo as a starter template for a Headshots or Avatars app built on Leap AI.
+Turn a selfie into a square profile picture with Node.js and JavaScript. Choose one of eight avatar styles or four headshot settings.
 
-It provides a UI for image upload, trains a custom model on Leap, and then generates images of your subject in various styles.
+This version replaces the 2023 fine-tuning app. It uses one reference photo. You no longer need a custom model or a key in the browser.
 
-Try it out [here](https://ai-avatars.vercel.app/)!
+[Use this template](https://github.com/leap-ai/leap-ai-avatars/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_readme)
 
-Let's get started by forking this repository (button top right), and downloading it to your computer. from there follow the below :)
+![Local demo of AI avatar and headshot generator with the Leap API](preview.png)
 
-### Run it locally
+## Try the local demo
 
-1. Open the terminal
-2. Run `npm install` to grab the necessary packages
-3. Hit `npm run dev` to start your server on `http://localhost:3000`
+Use Node.js 22.13 or newer. The app has no package dependencies. The demo makes no calls to Leap.
 
-### How to generate images
+```sh
+git clone https://github.com/leap-ai/leap-ai-avatars.git
+cd leap-ai-avatars
+npm test
+npm start
+```
 
-1. Upload 3-10 photos of yourself
-2. Add your API Key from Leap AI
-3. Add your model ID from Leap AI to use your existing models (Optional)
+Open [http://127.0.0.1:4314](http://127.0.0.1:4314). Pick a style. Select **Check price**, then **Run demo**. The offline demo always shows the same local illustration. It never reads a photo.
 
-### Customizations
+## Connect to Leap
 
-1. Head to `pages/index.tsx` for editing text, prompts, and colors to match your theme
-2. Adjust prompts and subjectKeyword (ie. @me) in `helpers/prompts.ts`
-3. Adjust the number of images generated w/ the numberOfImages parameter in `/pages/api/generate`
+1. Stop the local server.
+2. [Create a workspace key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_setup) with `generations:read` and `generations:write`.
+3. Copy [`.env.example`](.env.example) to `.env` in this directory.
+4. Set `LEAP_API_KEY` in that file. Set `LEAP_LIVE=1` to enable live mode.
+5. Run `npm start` again. Reload the page and check for **Live**.
 
-### Deployment
+Use a clear, well-lit photo of yourself. Choose a JPEG, PNG or WebP file up to 4 MB. Check your preview and consent to upload.
+**Check price** sends the photo to your Leap workspace. **Generate** uses paid credit.
+The model uses the photo as a reference. Likeness varies. Inspect the face before you share the result.
 
-1. Push all your changes to Github (or another git provider)
-2. Head to vercel.app, import your repo, and hit deploy
-3. Note: you will need vercel pro plan or `/pages/api/generate` call will likely timeout after 10 sec. You can also deploy on [Zeet](https://zeet.co/) to avoid this issue.
+The server requests [source deletion](https://www.tryleap.ai/docs/files) after a failed quote, a discard, an unused quote expiry or a final job status.
+A disconnect, server restart or API error can leave the upload in your workspace. Check your files in Leap.
+Deleting an upload does not delete the result. Leap retains results in your workspace.
 
-### Wrapping Up 👏
+## How it works
 
-This is huge! You've got an AI Avatars app running on the web, and you can share it with the world.
+[client.js](client.js) runs in the browser. [leap.js](leap.js) runs on the server and talks to Leap.
+[local.js](local.js) limits requests to the local address, checks the browser origin and serves only the demo files.
 
-If you got value from this -- please give us a star ⭐
+1. The browser redraws the photo at up to 1536 pixels on its longest side. The JPEG omits the original filename and EXIF data.
+2. The server sends the image bytes to [POST /v1/files](https://www.tryleap.ai/docs/files). It accepts no file ID from the browser.
+3. An avatar uses [leap/avatar@1](https://api.tryleap.ai/v1/public/models/leap/avatar@1) in preview. The server passes the uploaded ID in `photo`. A headshot uses [leap/headshot@3](https://api.tryleap.ai/v1/public/models/leap/headshot@3) with the ID in `photos`, a one-item array.
+4. Both paths request one square output. The server sends the same inputs for the quote and the generation.
 
-Built with [Leap AI](https://tryleap.ai)
+A quote is free and lasts five minutes in this app. The server checks the price again before [POST /v1/generations](https://www.tryleap.ai/docs/generations). A changed price stops the run. A quote does not lock the price.
+Retry a lost response with **Resume this run**. The server uses the same idempotency key.
+Keep the tab and server open. Closing either does not cancel a paid run. If you lose the page, check Leap before you retry.
+Output links expire after 24 hours. Save your result.
+
+## Before you publish your own app
+
+Keep this example on a trusted computer. Anyone with local access can use the server.
+Keep the key out of browser code, screenshots, logs and Git.
+Add sign-in, per-user access checks, rate limits and a budget before you expose the server to other users.
+Store each run and its idempotency key with its owner in a database.
+
+For a 401, check the key on the server. For a 403, check its scopes.
+For a 402, check your [plan and credit](https://www.tryleap.ai/docs/pricing).
+For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/errors).
+
+The Leap mark identifies the API provider. Replace it with your own branding for your project.
+
+[More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE.md)
