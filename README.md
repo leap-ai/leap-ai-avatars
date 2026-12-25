@@ -22,6 +22,21 @@ cd leap-ai-avatars && npm start
 
 Open [http://127.0.0.1:4314](http://127.0.0.1:4314). Pick a style. Select **Check price**, then **Run demo**. The offline demo always shows the same local illustration. It never reads a photo.
 
+## Call the API directly
+
+After uploading a reference photo to `POST /v1/files` (getting `file_...`), quote first and generate with a fresh UUID `idempotency-key`:
+
+```sh
+curl -fsS https://api.tryleap.ai/v1/generations \
+  -H "x-api-key: $LEAP_API_KEY" \
+  -H "idempotency-key: $(uuidgen)" \
+  -H "prefer: wait=60" \
+  -H "content-type: application/json" \
+  -d '{"model":"leap/avatar@1","input":{"photo":"file_FROM_UPLOAD","style":"clay","aspect_ratio":"1:1","n":1}}'
+```
+
+Using Claude Code, Codex, or Cursor? Install [Leap Agent Skills](https://github.com/leap-ai/skills) with `npx --yes skills add leap-ai/skills -y --agent claude-code`.
+
 ## Examples made on Leap
 
 [![Four different people in 3D, comic book, clay and pixel art styles.](artwork/gallery.webp)](https://www.tryleap.ai/recipes/avatar?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_gallery)
