@@ -20,7 +20,13 @@ cd leap-ai-avatars && npm start
 
 Open [http://127.0.0.1:4314](http://127.0.0.1:4314). Pick a style. Select **Check price**, then **Run demo**. The offline demo always shows the same local illustration. It never reads a photo.
 
-The header shows examples from [Leap’s gallery](https://www.tryleap.ai/recipes/avatar?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_gallery). Live results vary. Choose **Comic book** or **3D character**. For a live run, preview your own photo and give permission before requesting a quote.
+## Examples made on Leap
+
+[![Four different people in 3D, comic book, clay and pixel art styles.](artwork/gallery.webp)](https://www.tryleap.ai/recipes/avatar?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_gallery)
+
+[See the full gallery on Leap](https://www.tryleap.ai/recipes/avatar?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_gallery). These are examples from the public catalog. Your results will vary.
+
+Choose **Comic book** or **3D character**. For a live run, preview your own photo and give permission before requesting a quote.
 
 <details>
 <summary>See the local demo and run its tests</summary>
