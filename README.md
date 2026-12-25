@@ -9,9 +9,11 @@
 
 Turn one selfie into a square portrait with eight avatar styles and four headshot settings. [Make your own](#connect-to-leap).
 
-[Use this template](https://github.com/leap-ai/leap-ai-avatars/generate) · [Leap docs](https://www.tryleap.ai/docs/quickstart?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_readme)
+[Use this template](https://github.com/leap-ai/leap-ai-avatars/generate) · [Avatar and headshot inputs](https://www.tryleap.ai/docs/models?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_docs#models-and-presets) · [Avatar styles](https://www.tryleap.ai/recipes/avatar?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_product) · [Get an API key](https://app.tryleap.ai/go/api?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_readme)
 
-**Local demo** · Node.js 22.13 or newer · No key or package install
+**Try the sample without an API key.** The app shows a saved portrait. It does not read your photo. The demo runs on Node.js 22.13 or later with no packages to install.
+
+[Connect a server key](#connect-to-leap) to use your own input. Check the price for free. A successful run uses paid credit.
 
 ```sh
 git clone https://github.com/leap-ai/leap-ai-avatars.git
@@ -115,3 +117,5 @@ For a 429, wait before you retry. See [API errors](https://www.tryleap.ai/docs/e
 The MIT license covers the code. Replace the Leap branding and artwork when you publish your own app.
 
 [More Leap examples](https://github.com/leap-ai) · [MIT license](LICENSE.md)
+
+[Headshot generator](https://www.tryleap.ai/tools/headshot-generator) · [All eight GitHub examples](https://www.tryleap.ai/docs/examples/github?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_examples) · [Leap API and MCP](https://www.tryleap.ai/developers?utm_source=github&utm_medium=referral&utm_campaign=leap_examples&utm_content=leap-ai-avatars_developers)
